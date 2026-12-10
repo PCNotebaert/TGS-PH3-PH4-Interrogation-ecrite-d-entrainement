@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entraînement PH3 et PH4 – Thermodynamique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Même charte que les pages de remédiation : bleu encre, rouge correcteur (obligatoire), orange (attention), bleu (méthode). */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0d1a22);--card:light-dark(#fff,#13252f);--ink:light-dark(#14232c,#e6eef2);--mute:light-dark(#4d6270,#9fb4c0);--line:light-dark(#d5dfe5,#27414f);--blue:#0e4d64;--blue2:light-dark(#0e4d64,#5cc0e0);--red:light-dark(#c0392b,#ff7a6b);--redbg:light-dark(#fdecea,#3a1d1a);--org:light-dark(#b35c00,#ffb15c);--orgbg:light-dark(#fff4e5,#3a2a14);--blbg:light-dark(#e8f3f8,#16303c);--grn:light-dark(#1e7d46,#5fd394);--grnbg:light-dark(#e7f6ed,#173326);--gry:light-dark(#eef1f3,#1b2c35)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.hero{background:var(--blue);color:#fff}
+.hero h1{font-size:clamp(30px,5vw,48px)}
+.hero p{max-width:66ch;color:#d6ecf4;margin:.8em 0 0}
+.hero .kick{font-weight:600;color:#9fe0f5;margin:0 0 .6em}
+.reflex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:28px}
+.reflex div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:18px 22px}
+.reflex div>b{display:block;font-family:Lexend;font-weight:500;font-size:17px;margin-bottom:6px;color:#fff;text-wrap:balance}
+.reflex div>span{display:block;color:#cfe6ee;font-size:16px;line-height:1.55;text-wrap:pretty}
+.reflex span b{color:#fff}
+.reflex .katex{white-space:nowrap}
+.hero .katex{color:#fff}
+nav.qn{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.qn .in{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1000px;margin:0 auto;overflow-x:auto}
+nav.qn a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);min-height:40px;display:flex;align-items:center;gap:6px}
+nav.qn a.ok{background:var(--grnbg);border-color:var(--grn);color:var(--grn)}
+nav.qn .ex{color:var(--mute);font-size:13px;align-self:center;padding:0 4px;flex:none}
+@media(max-width:900px){nav.qn{position:static}}
+main{padding-bottom:40px}
+.exh{max-width:900px;margin:44px auto 0;padding:0 max(5vw,16px)}
+.exh h2{font-size:clamp(24px,3.4vw,32px);color:var(--blue2)}
+.exh p{color:var(--mute);margin:.4em 0 0}
+.q{max-width:900px;margin:22px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.q>h3{font-size:clamp(20px,2.6vw,24px);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.q>h3 .n{font-size:15px;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px;flex:none}
+.q .enonce{background:var(--gry);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:16px}
+.step{border-left:3px solid var(--line);padding:2px 0 2px 18px;margin:22px 0}
+.step>h4{margin:0 0 6px;font:600 17px Lexend,sans-serif;color:var(--blue2)}
+.step.done{border-left-color:var(--grn)}
+.call{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid}
+.call>b:first-child{display:block;font-family:Lexend;font-weight:500;margin-bottom:2px}
+.ob{background:var(--redbg);border-color:var(--red)}.ob>b:first-child{color:var(--red)}
+.at{background:var(--orgbg);border-color:var(--org)}.at>b:first-child{color:var(--org)}
+.rt{background:var(--blbg);border-color:var(--blue2)}.rt>b:first-child{color:var(--blue2)}
+.sc{background:var(--gry);border-color:var(--line)}
+details.plus{border:1px dashed var(--line);border-radius:10px;padding:10px 16px;margin:14px 0}
+details.plus summary{cursor:pointer;font-weight:600;color:var(--blue2);min-height:28px}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.chk label{font-weight:600}
+input.v{font:16px "Source Sans 3";padding:9px 12px;border:1px solid var(--line);border-radius:8px;width:150px;min-height:44px;background:var(--bg);color:var(--ink)}
+button{font:600 16px "Source Sans 3",sans-serif;cursor:pointer;border-radius:8px;min-height:44px;padding:8px 14px;border:1px solid var(--blue2);background:var(--card);color:var(--blue2)}
+button.go{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f2a541;outline-offset:2px}
+.fb{flex-basis:100%;font-size:16px;border-radius:8px;padding:0}
+.fb.ok{color:var(--grn);background:var(--grnbg);padding:8px 12px}
+.fb.ko{color:var(--red);background:var(--redbg);padding:8px 12px}
+.qcm{margin:10px 0}.qcm .opts{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.qcm .opts button,.pick .opts button{text-align:left;color:var(--ink);border-color:var(--line);font-weight:400}
+.qcm .opts button.good,.pick .opts button.good{border-color:var(--grn);background:var(--grnbg)}
+.qcm .opts button.bad,.pick .opts button.bad{border-color:var(--red);background:var(--redbg)}
+.pick .opts{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.pick .opts button.on{border-color:var(--blue2);background:var(--blbg)}
+.qcm p.qq,.pick p.qq{margin:0;font-weight:600}
+select{font:16px "Source Sans 3";min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+select.good{border-color:var(--grn);background:var(--grnbg)}select.bad{border-color:var(--red);background:var(--redbg)}
+table.t{border-collapse:collapse;margin:10px 0;width:100%}
+table.t th,table.t td{border:1px solid var(--line);padding:8px;text-align:center;vertical-align:middle}
+table.t th{background:var(--gry)}
+.rv>.it{display:none}.rv>.it.on{display:block}
+.rv>.it small{display:block;color:var(--mute);font-style:italic;margin-top:-4px}
+.alg .lines{background:var(--gry);border-radius:10px;padding:8px 14px}
+.alg .ln{padding:4px 0;border-bottom:1px dotted var(--line)}
+.alg .ln:last-child{border-bottom:0}
+.alg .ln small{display:block;color:var(--mute);font-style:italic}
+.fig{margin:12px 0}
+.fig svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg text{fill:var(--ink);font:14px "Source Sans 3",sans-serif}
+.end{max-width:900px;margin:30px auto;background:var(--blue);color:#fff;border-radius:14px;padding:clamp(20px,3vw,32px)}
+.end h2{font-size:clamp(22px,3vw,28px)}.end ul{margin:12px 0 0;padding-left:1.2em}.end li{margin:6px 0}
+.end .katex{color:#fff}
+details.hint{border:1px solid var(--org);background:var(--orgbg);border-radius:10px;padding:8px 14px;margin:8px 0}
+details.hint>summary{cursor:pointer;font-weight:600;color:var(--org);min-height:32px;display:flex;align-items:center}
+details.hint>div{margin-top:6px}
+.hints{margin:12px 0}
+.hints>p{margin:0 0 4px;font-size:15px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kick">Spécialité physique-chimie · PH3 – Premier principe · PH4 – Transferts thermiques</p>
+    <h1>S'entraîner pas à pas : quatre exercices de thermodynamique</h1>
+    <p>Pour chaque question, avance étape par étape, vérifie tes réponses et lis les encadrés. Les encadrés rouges sont <b>obligatoires</b> : c'est là que se perdent le plus de points. Rédige sur une feuille en même temps, comme le jour de l'interrogation.</p>
+    <div class="reflex">
+      <div><b>Définir le système</b><span>On écrit toujours le système entre accolades avant d'appliquer une loi : $\{\text{fluide}\}$, $\{\text{eau}\}$, $\{\text{ballon} + \text{air}\}$…</span></div>
+      <div><b>Convention de signe</b><span>Une énergie <b>reçue</b> par le système est <b>positive</b>, une énergie <b>cédée</b> est <b>négative</b>.</span></div>
+      <div><b>Unités SI</b><span>$\text{m}^3$, $\text{K}$, $\text{Pa}$, $\text{J}$, $\text{s}$ avant tout calcul. Un volume en litres dans $P \cdot V = n \cdot R \cdot T$ fausse tout d'un facteur $1000$.</span></div>
+      <div><b>« Montrer que »</b><span>Le résultat est donné : utilise-le à la question suivante, même si tu n'as pas réussi la démonstration.</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="qn"><div class="in" id="nav"></div></nav>
+
+<main id="main">
+
+<!-- ======================================================================= -->
+<div class="exh" data-exh="Ex. 1"><h2>Exercice 1 – Géothermie</h2><p>Une pompe à chaleur (PAC) prélève $Q_1$ au sol, reçoit le travail $W_{\text{comp}}$ du compresseur et cède $Q_2$ à l'eau des radiateurs. Elle fonctionne $\Delta t = 4{,}0\ \text{h}$ pour chauffer l'eau de $\theta_i = 12\ °\text{C}$ à $\theta_f = 20\ °\text{C}$, avec un débit massique $D_m = 145\ \text{kg}\cdot\text{h}^{-1}$ ($D_m = \dfrac{m}{\Delta t}$). $W_{\text{élec}} = 4{,}82 \times 10^{6}\ \text{J}$ et $W_{\text{comp}} = W_{\text{élec}}$.</p></div>
+
+<section class="q" id="e1q1" data-t="Q1">
+<h3><span class="n">Q1</span>Schématiser les transferts d'énergie</h3>
+<div class="enonce">Schématiser les différents transferts d'énergie entre le système $\{\text{fluide spécifique}\}$, le milieu extérieur et les radiateurs.</div>
+<div class="call rt"><b>Méthode : un schéma de transferts</b>1) Une bulle pour le système. 2) Une bulle pour chaque partenaire (sol, compresseur, radiateurs). 3) Une flèche par transfert, orientée dans le sens <b>réel</b> du transfert. 4) Le nom du transfert et son signe pour le système.</div>
+<div class="fig"><svg viewBox="0 0 640 260" role="img" aria-label="Schéma des transferts d'énergie de la pompe à chaleur">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0e4d64"/></marker></defs>
+<rect x="240" y="95" width="160" height="70" rx="35" fill="var(--blbg)" stroke="#0e4d64" stroke-width="2"/>
+<text x="320" y="126" text-anchor="middle" font-weight="700">{fluide</text><text x="320" y="146" text-anchor="middle" font-weight="700">spécifique}</text>
+<rect x="20" y="105" width="150" height="50" rx="10" fill="var(--gry)" stroke="var(--line)"/><text x="95" y="135" text-anchor="middle">Sol (milieu extérieur)</text>
+<rect x="470" y="105" width="150" height="50" rx="10" fill="var(--gry)" stroke="var(--line)"/><text x="545" y="135" text-anchor="middle">Eau des radiateurs</text>
+<rect x="245" y="10" width="150" height="44" rx="10" fill="var(--gry)" stroke="var(--line)"/><text x="320" y="37" text-anchor="middle">Compresseur</text>
+<line x1="170" y1="130" x2="238" y2="130" stroke="#0e4d64" stroke-width="3" marker-end="url(#ar)"/><text x="204" y="120" text-anchor="middle" font-weight="700">(a)</text>
+<line x1="320" y1="54" x2="320" y2="93" stroke="#0e4d64" stroke-width="3" marker-end="url(#ar)"/><text x="338" y="80" font-weight="700">(b)</text>
+<line x1="400" y1="130" x2="468" y2="130" stroke="#0e4d64" stroke-width="3" marker-end="url(#ar)"/><text x="434" y="120" text-anchor="middle" font-weight="700">(c)</text>
+<text x="320" y="210" text-anchor="middle" fill="var(--mute)">Les flèches indiquent le sens réel de chaque transfert.</text>
+</svg></div>
+<div class="step"><h4>Nommer chaque flèche et donner son signe pour le système</h4>
+<div class="grp scroll"><table class="t"><thead><tr><th>Flèche</th><th>Nom du transfert</th><th>Signe pour le système</th></tr></thead><tbody>
+<tr><th>(a)</th><td><select data-a="Q1" data-o="Q1|Q2|Wcomp"></select></td><td><select data-a="&gt; 0" data-o="&gt; 0|&lt; 0"></select></td></tr>
+<tr><th>(b)</th><td><select data-a="Wcomp" data-o="Q1|Q2|Wcomp"></select></td><td><select data-a="&gt; 0" data-o="&gt; 0|&lt; 0"></select></td></tr>
+<tr><th>(c)</th><td><select data-a="Q2" data-o="Q1|Q2|Wcomp"></select></td><td><select data-a="&lt; 0" data-o="&gt; 0|&lt; 0"></select></td></tr>
+</tbody></table>
+<div class="chk"><button class="go" data-selchk>Vérifier</button><span class="fb" data-ok="Juste : le fluide reçoit $Q_1 &gt; 0$ du sol et $W_{\text{comp}} &gt; 0$ du compresseur, il cède $Q_2 &lt; 0$ aux radiateurs." data-ko="Des erreurs (en rouge). Pour chaque flèche : est-ce que l'énergie <b>entre</b> dans le système (positive) ou en <b>sort</b> (négative) ?"></span></div></div>
+<div class="call ob"><b>Sur ta copie</b>Le système doit être nommé, et chaque flèche porte son nom et son signe : « $Q_1 &gt; 0$ », « $W_{\text{comp}} &gt; 0$ », « $Q_2 &lt; 0$ ». Un schéma sans signes est incomplet.</div>
+</div>
+</section>
+
+<section class="q" id="e1q2" data-t="Q2">
+<h3><span class="n">Q2</span>Montrer que $\Delta U_{\text{eau}} = D_m \cdot \Delta t \cdot c_{\text{eau}} \cdot (\theta_f - \theta_i)$</h3>
+<div class="call rt"><b>Fiche réflexe : variation d'énergie interne</b>Premier principe : $\Delta U = W + Q$. Pour un système <b>incompressible</b> (liquide, solide) : $W = 0$ et $\Delta U = m \cdot c \cdot \Delta\theta$.</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>On cherche $\Delta U$ de l'<b>eau</b> : le système n'est pas le fluide de la PAC. Écris d'abord « Système : $\{\text{eau des radiateurs}\}$ ».</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>Le premier principe s'écrit $\Delta U = W + Q$. Demande-toi : l'eau échange-t-elle du travail ? Un liquide ne change pas de volume…</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>Pour un système incompressible, $\Delta U = m \cdot c \cdot \Delta\theta$. Il ne manque que la masse $m$ : la formule du débit $D_m = \dfrac{m}{\Delta t}$ permet de l'exprimer, en isolant $m$.</div></details></div>
+<div class="step"><h4>Construire la démonstration ligne par ligne</h4>
+<p>Écris d'abord chaque ligne toi-même, puis clique pour comparer.</p>
+<div class="rv">
+<div class="it on">On étudie le système $\{\text{eau des radiateurs}\}$.<small>Toujours commencer par définir le système.</small></div>
+<div class="it">$$\Delta U_{\text{eau}} = W + Q_{\text{eau}}$$<small>Premier principe de la thermodynamique.</small></div>
+<div class="it">$$W = 0 \quad\Longrightarrow\quad \Delta U_{\text{eau}} = Q_{\text{eau}}$$<small>L'eau liquide est incompressible : elle n'échange pas de travail.</small></div>
+<div class="it">$$\Delta U_{\text{eau}} = m_{\text{eau}} \cdot c_{\text{eau}} \cdot (\theta_f - \theta_i)$$<small>Variation d'énergie interne d'un système incompressible.</small></div>
+<div class="it">$$m_{\text{eau}} = D_m \cdot \Delta t \quad\Longrightarrow\quad \Delta U_{\text{eau}} = D_m \cdot \Delta t \cdot c_{\text{eau}} \cdot (\theta_f - \theta_i)$$<small>On utilise la définition du débit massique donnée dans l'énoncé.</small></div>
+<button class="go" data-next>Ligne suivante</button>
+</div>
+<div class="qcm" data-good="1"><p class="qq">Pourquoi peut-on écrire $W = 0$ ?</p><div class="opts">
+<button data-fb="Non : la PAC ne travaille pas sur l'eau, mais la raison attendue est une propriété du système eau.">Parce que la PAC ne consomme pas d'énergie.</button>
+<button data-fb="Oui : un liquide est incompressible, son volume ne varie pas, il n'échange pas de travail.">Parce que l'eau est un liquide incompressible.</button>
+<button data-fb="Non : la température varie, mais cela concerne $Q$, pas $W$.">Parce que la température de l'eau reste constante.</button>
+</div><span class="fb"></span></div>
+</div>
+</section>
+
+<section class="q" id="e1q3" data-t="Q3">
+<h3><span class="n">Q3</span>Vérifier que $\Delta U_{\text{eau}} = 1{,}9 \times 10^{7}\ \text{J}$</h3>
+<div class="enonce">$c_{\text{eau}} = 4{,}18 \times 10^{3}\ \text{J}\cdot\text{kg}^{-1}\cdot°\text{C}^{-1}$.</div>
+<div class="call at"><b>Point d'attention : l'heure ici</b>Le débit est en $\text{kg}\cdot\text{h}^{-1}$ : on garde $\Delta t = 4{,}0\ \text{h}$. Le produit $D_m \cdot \Delta t$ donne directement la masse en $\text{kg}$. Convertir $\Delta t$ en secondes sans convertir $D_m$ donnerait un résultat $3600$ fois trop grand.</div>
+<div class="chk" data-ans="1.94e7" data-tol="0.03"><label>$\Delta U_{\text{eau}}$ (en $\text{J}$) :</label><input class="v" placeholder="ex. 2,5e6"><button>Vérifier</button><span class="fb" data-ok="Oui : $\Delta U_{\text{eau}} = 145 \times 4{,}0 \times 4{,}18 \times 10^{3} \times (20 - 12) = 1{,}9 \times 10^{7}\ \text{J}$." data-ko="Non. Calcule $145 \times 4{,}0 \times 4180 \times 8$ (écart de température : $20 - 12 = 8\ °\text{C}$)."></span></div>
+<div class="call ob"><b>« Vérifier que »</b>On écrit l'application numérique complète et le résultat, puis on conclut : « on retrouve bien la valeur de l'énoncé ».</div>
+</section>
+
+<section class="q" id="e1q4" data-t="Q4">
+<h3><span class="n">Q4</span>En déduire $Q_2$</h3>
+<div class="enonce">Le transfert $Q_2$ entre le fluide et l'eau des radiateurs s'opère sans pertes.</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>« Sans pertes » : toute l'énergie qui sort du fluide entre dans l'eau. Les deux transferts ont donc la même valeur absolue.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>Le fluide <b>cède</b> de l'énergie : pour lui, le transfert est négatif. L'eau la <b>reçoit</b> : pour elle, il est positif. Donc $Q_2 = -Q_{\text{eau}}$, et $Q_{\text{eau}} = \Delta U_{\text{eau}}$ (Q2).</div></details></div>
+<div class="qcm" data-good="2"><p class="qq">Quelle est la valeur de $Q_2$ (pour le système fluide) ?</p><div class="opts">
+<button data-fb="Non : c'est l'énergie reçue par l'eau. Pour le fluide, qui cède cette énergie, le signe est opposé.">$Q_2 = +1{,}9 \times 10^{7}\ \text{J}$</button>
+<button data-fb="Non : l'eau s'est réchauffée, il y a bien eu un transfert.">$Q_2 = 0\ \text{J}$</button>
+<button data-fb="Oui : sans pertes, tout ce que le fluide cède est reçu par l'eau : $Q_2 = -Q_{\text{eau}} = -1{,}9 \times 10^{7}\ \text{J}$.">$Q_2 = -1{,}9 \times 10^{7}\ \text{J}$</button>
+</div><span class="fb"></span></div>
+<div class="call ob"><b>Signe et système</b>Un même transfert a deux signes selon le système : $Q_{\text{eau}} &gt; 0$ (l'eau reçoit) et $Q_2 &lt; 0$ (le fluide cède). Écris toujours de quel système tu parles.</div>
+</section>
+
+<section class="q" id="e1q5" data-t="Q5">
+<h3><span class="n">Q5</span>Premier principe pour le fluide</h3>
+<div class="qcm" data-good="0"><p class="qq">Quelle écriture est complète ?</p><div class="opts">
+<button data-fb="Oui : le fluide échange trois énergies, et chacune est comptée avec son signe algébrique.">$\Delta U = W_{\text{comp}} + Q_1 + Q_2$</button>
+<button data-fb="Incomplet : c'est la loi générale. Il faut écrire tous les transferts du schéma de Q1.">$\Delta U = W + Q$</button>
+<button data-fb="Non : on n'ajoute pas de signe moins « à la main ». $Q_2$ est déjà négatif ; on additionne toujours les grandeurs algébriques.">$\Delta U = W_{\text{comp}} + Q_1 - Q_2$</button>
+</div><span class="fb"></span></div>
+<div class="call at"><b>Le piège du double signe</b>Dans le premier principe, on <b>additionne toujours</b> tous les transferts. Le signe est dans la valeur ($Q_2 = -1{,}9 \times 10^{7}\ \text{J}$), pas dans la formule.</div>
+</section>
+
+<section class="q" id="e1q6" data-t="Q6">
+<h3><span class="n">Q6</span>En déduire $Q_1$</h3>
+<div class="step"><h4>Étape 1 – Que vaut $\Delta U$ sur un cycle ?</h4>
+<div class="qcm" data-good="1"><p class="qq">Sur un cycle complet du fluide :</p><div class="opts">
+<button data-fb="Non : l'énoncé dit que l'énergie interne ne varie pas au cours d'un cycle.">$\Delta U = Q_1$</button>
+<button data-fb="Oui : le fluide revient dans son état initial, donc $\Delta U = 0$.">$\Delta U = 0$</button>
+<button data-fb="Non : ce serait le cas si le fluide ne recevait aucun travail.">$\Delta U = Q_1 + Q_2$</button>
+</div><span class="fb"></span></div>
+</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>Pars du premier principe écrit en Q5 : $\Delta U = W_{\text{comp}} + Q_1 + Q_2$. Deux informations de l'énoncé vont le simplifier.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>Information 1 : sur un cycle, $\Delta U = 0$. Information 2 : le compresseur transmet intégralement l'énergie électrique, donc $W_{\text{comp}} = W_{\text{élec}}$.</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>On obtient $0 = W_{\text{élec}} + Q_1 + Q_2$. Pour isoler $Q_1$, on fait passer $W_{\text{élec}}$ et $Q_2$ de l'autre côté <b>en changeant leur signe</b> : $Q_1 = -W_{\text{élec}} - Q_2$. On remplace $Q_2$ par sa valeur <b>négative</b>, entre parenthèses.</div></details></div>
+<div class="step"><h4>Étape 2 – Isoler $Q_1$ puis calculer</h4>
+$$0 = W_{\text{élec}} + Q_1 + Q_2 \quad\Longrightarrow\quad Q_1 = -W_{\text{élec}} - Q_2$$
+<div class="call at"><b>Attention au signe moins</b>$Q_1 = -4{,}82 \times 10^{6} - (-1{,}9 \times 10^{7})$ : moins par moins donne plus. Mets les parenthèses à la calculatrice.</div>
+<div class="chk" data-ans="1.46e7" data-tol="0.05"><label>$Q_1$ (en $\text{J}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $Q_1 \approx 1{,}4 \times 10^{7}\ \text{J}$ avec la valeur arrondie de $Q_2$ ($1{,}5 \times 10^{7}\ \text{J}$ avec la valeur non arrondie). $Q_1 &gt; 0$ : le fluide reçoit bien de l'énergie du sol." data-ko="Non. Si tu trouves une valeur négative, tu as oublié que $Q_2$ est négatif. Si tu trouves $2{,}4 \times 10^{7}$, tu as additionné au lieu de soustraire."></span></div>
+<div class="call rt"><b>Contrôle de cohérence</b>Le signe trouvé doit être celui de ton schéma (Q1) : $Q_1 &gt; 0$. Si ce n'est pas le cas, cherche l'erreur avant de passer à la suite.</div>
+</div>
+</section>
+
+<section class="q" id="e1q7" data-t="Q7">
+<h3><span class="n">Q7</span>Rapport énergie utile / énergie facturée</h3>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>« Énergie utile » : ce que l'on veut obtenir, c'est-à-dire l'énergie reçue par l'eau des radiateurs. « Énergie facturée » : ce que l'on paie au fournisseur d'électricité.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>L'énergie reçue par l'eau vaut $-Q_2$ (positive, puisque $Q_2 &lt; 0$). L'énergie payée est $W_{\text{élec}}$. Le rapport demandé est $\dfrac{-Q_2}{W_{\text{élec}}}$ : il est positif et sans unité.</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>Pour le commentaire, compare le rapport à $1$. S'il est supérieur à $1$, d'où vient l'énergie « en plus » ? Regarde le schéma de Q1.</div></details></div>
+<div class="step"><h4>Étape 1 – Identifier les deux énergies</h4>
+<div class="qcm" data-good="0"><p class="qq">L'énergie utile est celle reçue par l'eau, l'énergie facturée est l'énergie électrique. Le rapport s'écrit :</p><div class="opts">
+<button data-fb="Oui : $-Q_2 &gt; 0$ est l'énergie reçue par l'eau, $W_{\text{élec}}$ est payée à EDF.">$\dfrac{-Q_2}{W_{\text{élec}}}$</button>
+<button data-fb="Non : $Q_1$ est prélevée gratuitement dans le sol, elle n'est pas facturée.">$\dfrac{-Q_2}{Q_1}$</button>
+<button data-fb="Non : un rapport d'énergies utile/facturée doit être positif ; $Q_2$ est négatif.">$\dfrac{Q_2}{W_{\text{élec}}}$</button>
+</div><span class="fb"></span></div>
+</div>
+<div class="step"><h4>Étape 2 – Calculer et commenter</h4>
+<div class="chk" data-ans="4.0" data-tol="0.04"><label>Rapport (sans unité) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $\dfrac{1{,}9 \times 10^{7}}{4{,}82 \times 10^{6}} \approx 3{,}9$ (environ $4$)." data-ko="Non. Calcule $\dfrac{1{,}9 \times 10^{7}}{4{,}82 \times 10^{6}}$ : attention aux puissances de dix."></span></div>
+<div class="pick"><p class="qq">Choisis les phrases du commentaire :</p><div class="opts">
+<button data-g="1">La PAC fournit à l'eau environ quatre fois plus d'énergie qu'elle n'en consomme d'électricité.</button>
+<button data-g="1">Ce n'est pas contraire à la conservation de l'énergie : le complément provient du sol ($Q_1$), gratuitement.</button>
+<button data-g="0" data-fb="Faux : l'énergie se conserve toujours. La PAC ne crée pas d'énergie, elle la prélève dans le sol.">La PAC crée de l'énergie.</button>
+<button data-g="0" data-fb="Pas un commentaire : on doit interpréter la valeur trouvée.">Le rapport est sans unité.</button>
+</div><div class="chk"><button class="go" data-pickchk>Vérifier</button><span class="fb" data-ok="Bon commentaire : un sens physique et le lien avec la conservation de l'énergie." data-ko=""></span></div></div>
+</div>
+</section>
+
+<!-- ======================================================================= -->
+<div class="exh" data-exh="Ex. 2"><h2>Exercice 2 – Le principe d'une montgolfière</h2><p>Ballon rigide de volume $V = 10\ \text{L}$, ouvert à sa base, contenant de l'air à $20\ °\text{C}$ sous $P = 1{,}013 \times 10^{5}\ \text{Pa}$. $M(\text{O}) = 16{,}0\ \text{g}\cdot\text{mol}^{-1}$ ; $M(\text{N}) = 14{,}0\ \text{g}\cdot\text{mol}^{-1}$ ; $g = 9{,}81\ \text{N}\cdot\text{kg}^{-1}$ ; $R = 8{,}314\ \text{Pa}\cdot\text{m}^3\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$ ; $T(\text{K}) = \theta(°\text{C}) + 273$.</p></div>
+
+<section class="q" id="e2q1" data-t="Q1">
+<h3><span class="n">Q1</span>Montrer que $M = 28{,}8\ \text{g}\cdot\text{mol}^{-1}$</h3>
+<div class="enonce">L'air contient en volume $80\ \%$ de diazote $\text{N}_2$ et $20\ \%$ de dioxygène $\text{O}_2$. $M$ est la moyenne des masses molaires pondérée par ces pourcentages.</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>Calcule d'abord la masse molaire de chaque gaz : une molécule de diazote $\text{N}_2$ contient <b>deux</b> atomes d'azote, donc $M(\text{N}_2) = 2 \cdot M(\text{N})$.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>« Coefficientées par leurs pourcentages » : on multiplie chaque masse molaire par sa proportion ($80\ \%$ s'écrit $0{,}80$) puis on additionne : $M = 0{,}80 \cdot M(\text{N}_2) + 0{,}20 \cdot M(\text{O}_2)$.</div></details></div>
+<div class="call at"><b>Molécules diatomiques</b>$M(\text{N}_2) = 2 \cdot M(\text{N}) = 28{,}0\ \text{g}\cdot\text{mol}^{-1}$ et $M(\text{O}_2) = 2 \times 16{,}0 = 32{,}0\ \text{g}\cdot\text{mol}^{-1}$. Oublier le facteur $2$ donne $14{,}4$ au lieu de $28{,}8$.</div>
+$$M = \frac{80}{100} \cdot M(\text{N}_2) + \frac{20}{100} \cdot M(\text{O}_2)$$
+<div class="chk" data-ans="28.8" data-tol="0.005"><label>$M$ (en $\text{g}\cdot\text{mol}^{-1}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $M = 0{,}80 \times 28{,}0 + 0{,}20 \times 32{,}0 = 28{,}8\ \text{g}\cdot\text{mol}^{-1}$." data-ko="Non. Utilise $M(\text{N}_2) = 28{,}0$ et $M(\text{O}_2) = 32{,}0\ \text{g}\cdot\text{mol}^{-1}$."></span></div>
+</section>
+
+<section class="q" id="e2q2" data-t="Q2">
+<h3><span class="n">Q2</span>Conditions du modèle du gaz parfait</h3>
+<div class="pick"><p class="qq">Sélectionne les conditions du modèle :</p><div class="opts">
+<button data-g="1">Les molécules sont assimilées à des points, sans volume propre.</button>
+<button data-g="1">Les interactions entre molécules sont négligeables.</button>
+<button data-g="1">Ces conditions sont vérifiées à faible pression (gaz peu dense).</button>
+<button data-g="0" data-fb="Non : le modèle s'applique quelle que soit la température tant que le gaz est peu dense.">La température doit être très élevée.</button>
+<button data-g="0" data-fb="Non : un mélange comme l'air peut être un gaz parfait.">Le gaz doit être un corps pur.</button>
+</div><div class="chk"><button class="go" data-pickchk>Vérifier</button><span class="fb" data-ok="Oui : deux hypothèses sur les molécules et la condition qui les rend valables (faible pression)." data-ko=""></span></div></div>
+</section>
+
+<section class="q" id="e2q3" data-t="Q3">
+<h3><span class="n">Q3</span>Quantité de matière d'air dans le ballon</h3>
+<div class="call ob"><b>Unités SI obligatoires dans $P \cdot V = n \cdot R \cdot T$</b>$P$ en $\text{Pa}$, $V$ en $\text{m}^3$, $T$ en $\text{K}$. Ici $V = 10\ \text{L} = 10 \times 10^{-3}\ \text{m}^3 = 1{,}0 \times 10^{-2}\ \text{m}^3$ et $T = 20 + 273 = 293\ \text{K}$.</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>La seule relation de l'énoncé qui relie la quantité de matière, la pression, le volume et la température est l'équation d'état des gaz parfaits : $P \cdot V = n \cdot R \cdot T$.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>Regarde l'unité de $R$ : $\text{Pa}\cdot\text{m}^3\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$. Elle t'indique les unités à utiliser pour $P$, $V$ et $T$.</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>Pour isoler $n$, divise les deux membres par $R \cdot T$ : $n = \dfrac{P \cdot V}{R \cdot T}$.</div></details></div>
+<div class="step"><h4>Étape 1 – Les conversions</h4>
+<div class="chk" data-ans="0.01" data-tol="0.01"><label>$V$ (en $\text{m}^3$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $1\ \text{L} = 1\ \text{dm}^3 = 10^{-3}\ \text{m}^3$, donc $V = 1{,}0 \times 10^{-2}\ \text{m}^3$." data-ko="Non. $1\ \text{L} = 10^{-3}\ \text{m}^3$ (et non $10^{-2}$ ni $10^{-1}$)."></span></div>
+<div class="chk" data-ans="293" data-tol="0.001"><label>$T$ (en $\text{K}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $T = 293\ \text{K}$." data-ko="Non. $T = \theta + 273$."></span></div>
+</div>
+<div class="step"><h4>Étape 2 – Isoler $n$ et calculer</h4>
+$$P \cdot V = n \cdot R \cdot T \quad\Longrightarrow\quad n = \frac{P \cdot V}{R \cdot T}$$
+<div class="chk" data-ans="0.4158" data-tol="0.03"><label>$n$ (en $\text{mol}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $n = \dfrac{1{,}013 \times 10^{5} \times 1{,}0 \times 10^{-2}}{8{,}314 \times 293} = 4{,}2 \times 10^{-1}\ \text{mol}$." data-ko="Non. Si tu trouves $416$, tu as laissé $V$ en litres. Si tu trouves $6{,}1$, tu as laissé $T$ en $°\text{C}$."></span></div>
+</div>
+</section>
+
+<section class="q" id="e2q4" data-t="Q4">
+<h3><span class="n">Q4</span>Masse d'air dans le ballon</h3>
+<div class="chk" data-ans="12" data-tol="0.03"><label>$m_{\text{air}} = n \cdot M$ (en $\text{g}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $m_{\text{air}} = 4{,}2 \times 10^{-1} \times 28{,}8 = 12\ \text{g}$." data-ko="Non. $m = n \cdot M$ avec $M = 28{,}8\ \text{g}\cdot\text{mol}^{-1}$ : le résultat est en grammes."></span></div>
+<div class="call at"><b>Unité du résultat</b>Avec $M$ en $\text{g}\cdot\text{mol}^{-1}$, la masse est en $\text{g}$. Si une suite de calcul demande des $\text{kg}$ (masse volumique en $\text{kg}\cdot\text{m}^{-3}$), il faudra convertir.</div>
+</section>
+
+<section class="q" id="e2q5" data-t="Q5">
+<h3><span class="n">Q5</span>Masse d'air qui s'échappe quand on chauffe à $90\ °\text{C}$</h3>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>Le ballon est ouvert et rigide : $P$ et $V$ ne changent pas. Seule $T$ change. Que devient la quantité d'air $n = \dfrac{P \cdot V}{R \cdot T}$ que le ballon peut contenir ?</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>L'air qui s'échappe, c'est la différence entre ce qu'il y avait avant ($n$, calculé en Q3) et ce qu'il reste après chauffage ($n_2$, même formule avec $T_2 = 363\ \text{K}$).</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>Une fois $n_{\text{perdue}} = n - n_2$ obtenue, la masse s'obtient comme en Q4 : $m = n \cdot M$.</div></details></div>
+<div class="step"><h4>Étape 1 – Raisonner avant de calculer</h4>
+<div class="qcm" data-good="1"><p class="qq">$P$ et $V$ restent constants, $T$ augmente. D'après $n = \dfrac{P \cdot V}{R \cdot T}$, la quantité d'air dans le ballon :</p><div class="opts">
+<button data-fb="Non : $T$ est au dénominateur.">augmente.</button>
+<button data-fb="Oui : $n$ est inversement proportionnel à $T$ ; l'air en trop sort par l'ouverture.">diminue.</button>
+<button data-fb="Non : le ballon est ouvert, l'air peut sortir.">reste la même.</button>
+</div><span class="fb"></span></div>
+</div>
+<div class="step"><h4>Étape 2 – Calculer $n_2$, puis la masse perdue</h4>
+<div class="chk" data-ans="0.3357" data-tol="0.03"><label>$n_2$ à $T_2 = 363\ \text{K}$ (en $\text{mol}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $n_2 = \dfrac{1{,}013 \times 10^{5} \times 1{,}0 \times 10^{-2}}{8{,}314 \times 363} = 3{,}4 \times 10^{-1}\ \text{mol}$." data-ko="Non. Même calcul qu'en Q3, avec $T_2 = 90 + 273 = 363\ \text{K}$."></span></div>
+<div class="chk" data-ans="2.31" data-tol="0.06"><label>$m_{\text{perdue}} = (n - n_2) \cdot M$ (en $\text{g}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $m_{\text{perdue}} = 8{,}0 \times 10^{-2} \times 28{,}8 = 2{,}3\ \text{g}$." data-ko="Non. $n - n_2 \approx 0{,}080\ \text{mol}$, que l'on multiplie par $M$."></span></div>
+<div class="call rt"><b>Pour la suite</b>Le ballon contient moins d'air chaud qu'il ne contenait d'air froid : la masse volumique de l'air intérieur diminue. C'est l'idée clé de la Q10.</div>
+</div>
+</section>
+
+<section class="q" id="e2q6" data-t="Q6">
+<h3><span class="n">Q6</span>Deuxième loi de Newton et projection</h3>
+<div class="fig"><svg viewBox="0 0 640 300" role="img" aria-label="Ballon soumis à son poids vers le bas et à la poussée d'Archimède vers le haut, accélération vers le haut">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<ellipse cx="300" cy="140" rx="80" ry="95" fill="var(--blbg)" stroke="#0e4d64" stroke-width="2"/>
+<circle cx="300" cy="150" r="5" fill="var(--ink)"/><text x="312" y="168" font-weight="700">G</text>
+<g style="color:#1e7d46"><line x1="300" y1="150" x2="300" y2="50" stroke="#1e7d46" stroke-width="4" marker-end="url(#ar2)"/></g><text x="312" y="40" style="fill:#1e7d46" font-weight="700">Fₚ (poussée d'Archimède)</text>
+<g style="color:#c0392b"><line x1="300" y1="150" x2="300" y2="240" stroke="#c0392b" stroke-width="4" marker-end="url(#ar2)"/></g><text x="312" y="250" style="fill:#c0392b" font-weight="700">P (poids)</text>
+<g style="color:#7a3cc4"><line x1="440" y1="170" x2="440" y2="110" stroke="#7a3cc4" stroke-width="3" marker-end="url(#ar2)"/></g><text x="452" y="145" style="fill:#7a3cc4" font-weight="700">a</text>
+<g style="color:var(--ink)"><line x1="80" y1="280" x2="80" y2="200" stroke="currentColor" stroke-width="2" marker-end="url(#ar2)"/></g><text x="90" y="212">k (vers le haut)</text><text x="68" y="292">O (sol)</text>
+<line x1="40" y1="280" x2="600" y2="280" stroke="var(--line)" stroke-width="2"/>
+</svg></div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>Deuxième loi de Newton : la somme des forces <b>vectorielles</b> est égale à la masse fois le vecteur accélération. Liste les forces : il y en a deux.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>Pour projeter, regarde chaque flèche du schéma : si elle va dans le sens de $\vec{k}$ (vers le haut), sa coordonnée est sa valeur positive ; si elle va vers le bas, sa coordonnée est l'opposé de sa valeur.</div></details></div>
+<div class="step"><h4>Étape 1 – La loi vectorielle</h4>
+<div class="qcm" data-good="0"><p class="qq">Système $\{\text{ballon} + \text{air intérieur}\}$, référentiel terrestre supposé galiléen :</p><div class="opts">
+<button data-fb="Oui : somme vectorielle des forces égale à la masse fois le vecteur accélération.">$\vec{P} + \vec{F_p} = m \cdot \vec{a}$</button>
+<button data-fb="Non : on ne peut pas écrire une égalité vectorielle avec des normes. On projette ensuite.">$P + F_p = m \cdot a$</button>
+<button data-fb="Non : ce serait le cas d'un mouvement rectiligne uniforme (principe d'inertie). Ici le ballon accélère.">$\vec{P} + \vec{F_p} = \vec{0}$</button>
+</div><span class="fb"></span></div>
+</div>
+<div class="step"><h4>Étape 2 – Projeter sur $(O\ ;\ \vec{k})$ orienté vers le haut</h4>
+<div class="grp scroll"><table class="t"><thead><tr><th>Vecteur</th><th>Coordonnée sur $\vec{k}$</th></tr></thead><tbody>
+<tr><th>$\vec{P}$</th><td><select data-a="−P" data-o="P|−P|0"></select></td></tr>
+<tr><th>$\vec{F_p}$</th><td><select data-a="F_p" data-o="F_p|−F_p|0"></select></td></tr>
+<tr><th>$\vec{a}$</th><td><select data-a="a" data-o="a|−a|0"></select></td></tr>
+</tbody></table>
+<div class="chk"><button class="go" data-selchk>Vérifier</button><span class="fb" data-ok="Juste. On obtient : $-P + F_p = m \cdot a$." data-ko="Des erreurs (en rouge). Un vecteur dirigé dans le sens de $\vec{k}$ (vers le haut) a une coordonnée positive ; vers le bas, négative."></span></div></div>
+<div class="call ob"><b>Projection</b>On écrit le résultat avec les <b>valeurs</b> (normes) et des signes : $-P + F_p = m \cdot a$. Le signe vient du sens de chaque vecteur par rapport à $\vec{k}$.</div>
+</div>
+</section>
+
+<section class="q" id="e2q7" data-t="Q7">
+<h3><span class="n">Q7</span>Condition de décollage</h3>
+<div class="qcm" data-good="2"><p class="qq">Le ballon, immobile, décolle si :</p><div class="opts">
+<button data-fb="Non : si les forces se compensent, le ballon reste immobile.">$F_p = P$</button>
+<button data-fb="Non : l'accélération serait vers le bas, le ballon resterait au sol.">$F_p &lt; P$</button>
+<button data-fb="Oui : il faut $a &gt; 0$ (vers le haut), donc d'après Q6 $F_p - P &gt; 0$, soit $F_p &gt; P$.">$F_p &gt; P$</button>
+</div><span class="fb"></span></div>
+<div class="call at"><b>Justifier avec Q6</b>On ne se contente pas de « la poussée doit être plus forte » : on part de $-P + F_p = m \cdot a$ et de la condition $a &gt; 0$.</div>
+</section>
+
+<section class="q" id="e2q8" data-t="Q8">
+<h3><span class="n">Q8</span>Exprimer le poids $P$ du système</h3>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>Le système contient deux objets qui ont chacun un poids : l'enveloppe (masse $m_b$) et l'air intérieur. Le poids total est la somme des deux.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>La masse de l'air intérieur n'est pas donnée, mais sa masse volumique $\rho_{\text{air intérieur}}$ et le volume $V$ le sont. Utilise $\rho = \dfrac{m}{V}$ pour exprimer $m_{\text{air}}$.</div></details></div>
+<div class="rv">
+<div class="it on">$$P = P_{\text{enveloppe}} + P_{\text{air intérieur}} = m_b \cdot g + m_{\text{air}} \cdot g$$<small>Le système contient l'enveloppe <b>et</b> l'air intérieur : deux poids.</small></div>
+<div class="it">$$m_{\text{air}} = \rho_{\text{air intérieur}} \cdot V$$<small>Définition de la masse volumique : $\rho = \dfrac{m}{V}$.</small></div>
+<div class="it">$$P = (\rho_{\text{air intérieur}} \cdot V + m_b) \cdot g$$<small>On factorise par $g$.</small></div>
+<button class="go" data-next>Ligne suivante</button>
+</div>
+<div class="call at"><b>Oubli fréquent</b>Le poids de l'air intérieur fait partie du poids du système. Sans lui, impossible de voir l'effet du chauffage.</div>
+</section>
+
+<section class="q" id="e2q9" data-t="Q9">
+<h3><span class="n">Q9</span>Montrer que le ballon décolle si $\rho_{\text{air extérieur}} - \dfrac{m_b}{V} &gt; \rho_{\text{air intérieur}}$</h3>
+<div class="enonce">Donnée : $F_p = \rho_{\text{air extérieur}} \cdot V \cdot g$.</div>
+<div class="call rt"><b>Méthode : transformer une inégalité</b>On part de la condition de Q7, on remplace chaque force par son expression, puis on effectue la même opération sur les deux membres. Diviser par un nombre <b>positif</b> ($g$, $V$) ne change pas le sens de l'inégalité.</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>Pars de la condition de décollage de Q7, écrite avec les deux forces. Remplace $F_p$ par la donnée et $P$ par le résultat de Q8.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>On veut arriver à une inégalité où $g$ a disparu et où $\rho_{\text{air intérieur}}$ est seul d'un côté. Quelle grandeur multiplie tous les termes ? Par quoi faut-il ensuite diviser pour faire apparaître $\dfrac{m_b}{V}$ ?</div></details></div>
+<div class="alg" id="alg9"></div>
+</section>
+
+<section class="q" id="e2q10" data-t="Q10">
+<h3><span class="n">Q10</span>Pourquoi faut-il chauffer l'air intérieur ?</h3>
+<div class="pick"><p class="qq">Construis la réponse en choisissant les phrases utiles :</p><div class="opts">
+<button data-g="1">Pour décoller, il faut que $\rho_{\text{air intérieur}}$ devienne inférieure à $\rho_{\text{air extérieur}} - \dfrac{m_b}{V}$.</button>
+<button data-g="1">Quand on chauffe l'air intérieur à pression constante, une partie de l'air s'échappe (Q5) : la masse d'air dans le volume $V$ diminue, donc $\rho_{\text{air intérieur}}$ diminue.</button>
+<button data-g="1">Le décollage est d'autant plus facile que l'air extérieur est froid (dense) et l'air intérieur chaud (peu dense).</button>
+<button data-g="0" data-fb="Faux : $V$ est constant (ballon rigide). C'est la masse d'air contenue qui diminue.">Chauffer l'air augmente le volume du ballon.</button>
+<button data-g="0" data-fb="Faux : la poussée d'Archimède dépend de l'air extérieur, pas de l'air intérieur.">Chauffer l'air augmente la poussée d'Archimède.</button>
+</div><div class="chk"><button class="go" data-pickchk>Vérifier</button><span class="fb" data-ok="Réponse complète : la condition de Q9, l'effet du chauffage sur $\rho_{\text{air intérieur}}$ (lien avec Q5) et la conclusion." data-ko=""></span></div></div>
+<div class="call ob"><b>« En déduire »</b>La réponse doit s'appuyer sur la question précédente : on cite la condition de Q9.</div>
+</section>
+
+<!-- ======================================================================= -->
+<div class="exh" data-exh="Ex. 3"><h2>Exercice 3 – Vitrage</h2><p>Baie vitrée $S = 8{,}0\ \text{m}^2$ ; air extérieur $T_e = 273\ \text{K}$. Radiateur : $U = 230\ \text{V}$, $R = 25{,}0\ \Omega$, il convertit intégralement le travail électrique en transfert thermique $Q$. Résistances thermiques : simple vitrage $6{,}0 \times 10^{-4}$, double vitrage $0{,}10$, triple vitrage $0{,}16\ \text{K}\cdot\text{W}^{-1}$.</p></div>
+
+<section class="q" id="e3q1" data-t="Q1">
+<p style="margin:0 0 12px;font:600 15px Lexend,sans-serif;color:var(--mute)">Partie 1 : Constitution du vitrage de la baie vitrée</p>
+<h3><span class="n">Q1</span>Modes de transfert entre le radiateur et la pièce</h3>
+<div class="pick"><p class="qq">Sélectionne les modes de transfert en jeu :</p><div class="opts">
+<button data-g="1">Convection : l'air chauffé au contact du radiateur se déplace dans la pièce.</button>
+<button data-g="1">Rayonnement : le radiateur chaud émet un rayonnement infrarouge.</button>
+<button data-g="0" data-fb="La conduction a lieu dans les solides et au contact direct ; ce n'est pas le mode principal entre le radiateur et l'air de la pièce.">Conduction à travers l'air de la pièce.</button>
+</div><div class="chk"><button class="go" data-pickchk>Vérifier</button><span class="fb" data-ok="Oui : convection et rayonnement." data-ko=""></span></div></div>
+<div class="call rt"><b>Les trois modes</b>Conduction : de proche en proche, sans déplacement de matière (solides). Convection : avec déplacement de matière (fluides). Rayonnement : par ondes électromagnétiques, même dans le vide.</div>
+</section>
+
+<section class="q" id="e3q2" data-t="Q2">
+<h3><span class="n">Q2</span>Durée de chauffage</h3>
+<div class="enonce">Le radiateur ne fonctionne que pendant $10\ \%$ de la durée de référence $\Delta t_{\text{réf}}$.</div>
+<div class="qcm" data-good="1"><p class="qq">$\Delta t_{\text{chauffage}} =$ ?</p><div class="opts">
+<button data-fb="Non : $10\ \%$ s'écrit $0{,}10$ dans un calcul.">$10 \cdot \Delta t_{\text{réf}}$</button>
+<button data-fb="Oui.">$0{,}10 \cdot \Delta t_{\text{réf}}$</button>
+<button data-fb="Non : c'est la durée pendant laquelle le radiateur est arrêté.">$0{,}90 \cdot \Delta t_{\text{réf}}$</button>
+</div><span class="fb"></span></div>
+</section>
+
+<section class="q" id="e3q3" data-t="Q3">
+<h3><span class="n">Q3</span>Montrer que $Q = 0{,}10 \cdot \dfrac{U^2}{R} \cdot \Delta t_{\text{réf}}$</h3>
+<div class="call rt"><b>Fiche réflexe : énergie électrique</b>$W_{\text{élec}} = U \cdot I \cdot \Delta t$ et loi d'Ohm $U = R \cdot I$, donc $I = \dfrac{U}{R}$.</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>Le radiateur transforme tout le travail électrique en transfert thermique : $Q = W_{\text{élec}}$. Il reste à exprimer $W_{\text{élec}}$.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>L'énergie électrique reçue s'écrit $W_{\text{élec}} = U \cdot I \cdot \Delta t$. Quelle durée faut-il prendre : celle où le radiateur fonctionne ou la durée de référence ?</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>Le résultat demandé ne contient pas $I$ : utilise la loi d'Ohm pour remplacer $I$ par $\dfrac{U}{R}$. Puis remplace $\Delta t_{\text{chauffage}}$ par son expression de Q2.</div></details></div>
+<div class="rv">
+<div class="it on">$$Q = W_{\text{élec}}$$<small>Le radiateur convertit intégralement le travail électrique en transfert thermique.</small></div>
+<div class="it">$$W_{\text{élec}} = U \cdot I \cdot \Delta t_{\text{chauffage}}$$<small>L'énergie électrique n'est reçue que pendant que le radiateur fonctionne.</small></div>
+<div class="it">$$I = \frac{U}{R} \quad\Longrightarrow\quad W_{\text{élec}} = \frac{U^2}{R} \cdot \Delta t_{\text{chauffage}}$$<small>Loi d'Ohm.</small></div>
+<div class="it">$$Q = 0{,}10 \cdot \frac{U^2}{R} \cdot \Delta t_{\text{réf}}$$<small>On remplace $\Delta t_{\text{chauffage}}$ par l'expression de Q2.</small></div>
+<button class="go" data-next>Ligne suivante</button>
+</div>
+<div class="call at"><b>Erreur classique</b>Utiliser $\Delta t_{\text{réf}}$ dans $W_{\text{élec}}$ : le radiateur ne reçoit de l'énergie que pendant $\Delta t_{\text{chauffage}}$.</div>
+</section>
+
+<section class="q" id="e3q4" data-t="Q4">
+<h3><span class="n">Q4</span>Flux thermique à travers la baie vitrée</h3>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>La température de la pièce ne change pas : que vaut alors la variation d'énergie interne du système $\{\text{pièce et baie vitrée}\}$ ?</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>Si $\Delta U = 0$, toute l'énergie reçue du radiateur pendant $\Delta t_{\text{réf}}$ ressort par la baie vitrée pendant la même durée.</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>Un flux thermique est une énergie divisée par une durée : $\Phi = \dfrac{Q}{\Delta t_{\text{réf}}}$. Remplace $Q$ par l'expression de Q3 : $\Delta t_{\text{réf}}$ se simplifie.</div></details></div>
+<div class="step"><h4>Étape 1 – Le bilan d'énergie</h4>
+<div class="qcm" data-good="2"><p class="qq">La température de la pièce reste constante ($T_1 = 293\ \text{K}$). Sur $\Delta t_{\text{réf}}$ :</p><div class="opts">
+<button data-fb="Non : la pièce perd de l'énergie par la baie vitrée.">la pièce garde toute l'énergie du radiateur.</button>
+<button data-fb="Non : la température ne varie pas, donc $\Delta U = 0$.">l'énergie interne de la pièce augmente.</button>
+<button data-fb="Oui : $\Delta U = 0$ ; toute l'énergie reçue du radiateur ressort par la baie vitrée.">l'énergie reçue du radiateur est égale à l'énergie perdue par la baie vitrée.</button>
+</div><span class="fb"></span></div>
+</div>
+<div class="step"><h4>Étape 2 – Calculer $\Phi$</h4>
+$$\Phi = \frac{Q}{\Delta t_{\text{réf}}} = 0{,}10 \cdot \frac{U^2}{R}$$
+<div class="chk" data-ans="211.6" data-tol="0.02"><label>$\Phi$ (en $\text{W}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $\Phi = 0{,}10 \times \dfrac{230^2}{25{,}0} = 2{,}1 \times 10^{2}\ \text{W}$ ($212\ \text{W}$)." data-ko="Non. Calcule $230^2 = 52\,900$, divise par $25{,}0$ puis multiplie par $0{,}10$."></span></div>
+<div class="call rt"><b>Flux thermique</b>Un flux thermique est une énergie par unité de temps : $\Phi = \dfrac{Q}{\Delta t}$, en watts ($\text{J}\cdot\text{s}^{-1}$).</div>
+</div>
+</section>
+
+<section class="q" id="e3q5" data-t="Q5">
+<h3><span class="n">Q5</span>Quel vitrage ?</h3>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>Pour identifier le vitrage, il faut comparer une grandeur calculée au tableau : le tableau donne des résistances thermiques. C'est donc $R_{\text{th}}$ qu'il faut calculer.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>La relation du cours relie flux, écart de température et résistance thermique : $\Phi = \dfrac{T_1 - T_e}{R_{\text{th}}}$. Isole $R_{\text{th}}$ en multipliant par $R_{\text{th}}$ puis en divisant par $\Phi$.</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>$\Phi$ a été calculé en Q4 ; $T_1$ et $T_e$ sont dans l'énoncé.</div></details></div>
+$$\Phi = \frac{T_1 - T_e}{R_{\text{th}}} \quad\Longrightarrow\quad R_{\text{th}} = \frac{T_1 - T_e}{\Phi}$$
+<div class="chk" data-ans="0.0945" data-tol="0.05"><label>$R_{\text{th}}$ (en $\text{K}\cdot\text{W}^{-1}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $R_{\text{th}} = \dfrac{293 - 273}{212} = 9{,}4 \times 10^{-2}\ \text{K}\cdot\text{W}^{-1} \approx 0{,}10\ \text{K}\cdot\text{W}^{-1}$." data-ko="Non. $R_{\text{th}} = \dfrac{20}{212}$ : l'écart de température est $293 - 273 = 20\ \text{K}$."></span></div>
+<div class="qcm" data-good="1"><p class="qq">La baie vitrée est donc en :</p><div class="opts">
+<button data-fb="Non : $6{,}0 \times 10^{-4}$ est beaucoup trop petit.">simple vitrage.</button>
+<button data-fb="Oui : $R_{\text{th}} \approx 0{,}10\ \text{K}\cdot\text{W}^{-1}$, double vitrage (deux couches de verre et une couche d'argon).">double vitrage.</button>
+<button data-fb="Non : $0{,}16$ est trop grand.">triple vitrage.</button>
+</div><span class="fb"></span></div>
+<div class="call at"><b>Écart de température</b>Un écart de température a la même valeur en kelvins et en degrés Celsius : $293 - 273 = 20\ \text{K}$.</div>
+</section>
+
+<section class="q" id="e3q6" data-t="Q6">
+<p style="margin:0 0 12px;font:600 15px Lexend,sans-serif;color:var(--mute)">Partie 2 : Évolution de la température de la pièce</p>
+<h3><span class="n">Q6</span>Retrouver $C \cdot \Delta T = \Phi \cdot \Delta t$</h3>
+<div class="enonce">On stoppe le chauffage. Système $\{\text{pièce et fenêtre}\}$ incompressible, de capacité thermique $C = 100\ \text{kJ}\cdot\text{K}^{-1}$ ; $\Phi$ est le flux reçu de l'air extérieur.</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>« Bilan d'énergie » veut dire : premier principe appliqué au système. Commence par $\Delta U = W + Q$.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>Le système est incompressible : que vaut $W$ ? Et l'énergie $Q$ reçue pendant $\Delta t$ avec un flux constant $\Phi$ s'écrit $Q = \Phi \cdot \Delta t$.</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>Pour un système incompressible de capacité thermique $C$, on a aussi $\Delta U = C \cdot \Delta T$. Il suffit d'égaler les deux expressions de $\Delta U$.</div></details></div>
+<div class="rv">
+<div class="it on">$$\Delta U = W + Q$$<small>Premier principe pour le système $\{\text{pièce et fenêtre}\}$.</small></div>
+<div class="it">$$W = 0 \quad\Longrightarrow\quad \Delta U = Q = \Phi \cdot \Delta t$$<small>Système incompressible et au repos ; $\Phi$ constant pendant $\Delta t$.</small></div>
+<div class="it">$$\Delta U = C \cdot \Delta T$$<small>Système incompressible de capacité thermique $C = m \cdot c$.</small></div>
+<div class="it">$$C \cdot \Delta T = \Phi \cdot \Delta t$$<small>On égale les deux expressions de $\Delta U$.</small></div>
+<button class="go" data-next>Ligne suivante</button>
+</div>
+</section>
+
+<section class="q" id="e3q7" data-t="Q7">
+<h3><span class="n">Q7</span>Établir l'équation différentielle</h3>
+<div class="enonce">Loi de Newton : $\Phi = h \cdot S \cdot (T_e - T)$.</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>Pars de la relation de Q6 et remplace $\Phi$ par la loi de Newton donnée.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>Une équation différentielle fait apparaître une dérivée $\dfrac{\mathrm{d}T}{\mathrm{d}t}$. Il faut donc d'abord faire apparaître le taux de variation $\dfrac{\Delta T}{\Delta t}$ : divise par $C$ et par $\Delta t$.</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>Développe ensuite pour obtenir la forme $a \cdot T + b$, puis fais tendre $\Delta t$ vers $0$ (en écrivant la phrase).</div></details></div>
+<div class="alg" id="alg7"></div>
+<div class="call ob"><b>Le passage à la dérivée</b>Il faut écrire la phrase : « pour une durée $\Delta t$ très courte, $\dfrac{\Delta T}{\Delta t}$ tend vers $\dfrac{\mathrm{d}T}{\mathrm{d}t}$ ». C'est elle qui transforme la relation en équation différentielle.</div>
+<div class="qcm" data-good="0"><p class="qq">L'équation est de la forme $y' = a \cdot y + b$. Que valent $a$ et $b$ ?</p><div class="opts">
+<button data-fb="Oui : $a = -\dfrac{h \cdot S}{C}$ (négatif, la température tend vers une limite) et $b = \dfrac{h \cdot S}{C} \cdot T_e$.">$a = -\dfrac{h \cdot S}{C}$ et $b = \dfrac{h \cdot S}{C} \cdot T_e$</button>
+<button data-fb="Non : le signe de $a$ est faux. Développe $h \cdot S \cdot (T_e - T)$ : le terme en $T$ est précédé d'un signe moins.">$a = \dfrac{h \cdot S}{C}$ et $b = -\dfrac{h \cdot S}{C} \cdot T_e$</button>
+<button data-fb="Non : $b$ ne contient pas $T$, mais $T_e$, qui est une constante.">$a = -\dfrac{h \cdot S}{C}$ et $b = T$</button>
+</div><span class="fb"></span></div>
+</section>
+
+<section class="q" id="e3q8" data-t="Q8">
+<h3><span class="n">Q8</span>Résoudre l'équation différentielle</h3>
+<div class="call rt"><b>Fiche réflexe (cours de mathématiques)</b>Les solutions de $y' = a \cdot y + b$ (avec $a \neq 0$) sont $y(t) = K \cdot e^{a \cdot t} - \dfrac{b}{a}$, où $K$ est une constante fixée par la condition initiale.</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>Identifie $a$ et $b$ dans l'équation de Q7 (c'est fait en fin de Q7). La solution générale du cours est $y = K \cdot e^{a \cdot t} - \dfrac{b}{a}$ : il suffit de remplacer.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>Calcule d'abord $-\dfrac{b}{a}$ à part, en simplifiant la fraction : le résultat est une température que tu connais.</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>Pour trouver $K$, écris la solution à $t = 0$ : $e^{0} = 1$, et la température initiale est donnée ($T_1$).</div></details></div>
+<div class="step"><h4>Étape 1 – Calculer $-\dfrac{b}{a}$</h4>
+<div class="qcm" data-good="1"><p class="qq">$-\dfrac{b}{a} =$ ?</p><div class="opts">
+<button data-fb="Non : $-\dfrac{b}{a} = -\dfrac{\frac{h \cdot S}{C} \cdot T_e}{-\frac{h \cdot S}{C}}$ : les deux signes moins se compensent.">$-T_e$</button>
+<button data-fb="Oui : la température tend vers $T_e$, la température extérieure. C'est logique physiquement.">$T_e$</button>
+<button data-fb="Non : $\dfrac{h \cdot S}{C}$ se simplifie.">$\dfrac{h \cdot S}{C} \cdot T_e$</button>
+</div><span class="fb"></span></div>
+</div>
+<div class="step"><h4>Étape 2 – Solution générale, puis condition initiale</h4>
+<div class="rv">
+<div class="it on">$$T(t) = K \cdot e^{-\frac{h \cdot S}{C} \cdot t} + T_e$$<small>Solution générale.</small></div>
+<div class="it">$$T(0) = T_1 \quad\Longrightarrow\quad K \cdot e^{0} + T_e = T_1 \quad\Longrightarrow\quad K = T_1 - T_e$$<small>À $t = 0$, $e^{0} = 1$.</small></div>
+<div class="it">$$T(t) = (T_1 - T_e) \cdot e^{-\frac{h \cdot S}{C} \cdot t} + T_e$$<small>Solution du problème.</small></div>
+<button class="go" data-next>Ligne suivante</button>
+</div>
+<div class="call at"><b>Vérifications rapides</b>$T(0) = T_1$ ; quand $t \to +\infty$, $e^{-\frac{h \cdot S}{C} \cdot t} \to 0$ donc $T \to T_e$. Si ta solution ne vérifie pas ces deux points, elle est fausse.</div>
+</div>
+</section>
+
+<section class="q" id="e3q9" data-t="Q9">
+<h3><span class="n">Q9</span>Durée $t_f$ pour atteindre $T_f = 289\ \text{K}$</h3>
+<div class="enonce">$h = 10\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-1}$ ; $C = 100\ \text{kJ}\cdot\text{K}^{-1}$ ; $S = 8{,}0\ \text{m}^2$ ; $T_1 = 293\ \text{K}$ ; $T_e = 273\ \text{K}$.</div>
+<div class="call rt"><b>Méthode : isoler une variable dans une exponentielle</b>1) Isoler l'exponentielle seule d'un côté. 2) Appliquer $\ln$ aux deux membres ($\ln(e^{x}) = x$). 3) Isoler $t_f$. 4) Seulement ensuite, l'application numérique.</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>Écris la solution de Q8 au moment $t_f$ où la température vaut $T_f$ : $T_f = (T_1 - T_e) \cdot e^{-\frac{h \cdot S}{C} \cdot t_f} + T_e$. L'inconnue $t_f$ est « coincée » dans l'exponentielle.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>Pour sortir $t_f$ de l'exponentielle, il faudra appliquer $\ln$. Mais d'abord, l'exponentielle doit être <b>seule</b> d'un côté : enlève $T_e$, puis divise par $(T_1 - T_e)$.</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>Après $\ln$, il reste $-\dfrac{h \cdot S}{C} \cdot t_f = \ln(\ldots)$ : multiplie par $-\dfrac{C}{h \cdot S}$. Contrôle : $\ln$ d'un nombre inférieur à $1$ est négatif, donc $t_f$ est bien positif.</div></details></div>
+<div class="alg" id="alg9b"></div>
+<div class="call ob"><b>Unités</b>$C = 100\ \text{kJ}\cdot\text{K}^{-1} = 1{,}00 \times 10^{5}\ \text{J}\cdot\text{K}^{-1}$ : avec $\text{J}$ et $\text{W}$, $t_f$ sort en secondes. Puis on convertit en minutes, comme le demande l'énoncé.</div>
+<div class="chk" data-ans="278.9" data-tol="0.02"><label>$t_f$ (en $\text{s}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $t_f = -\dfrac{1{,}00 \times 10^{5}}{10 \times 8{,}0} \cdot \ln\left(\dfrac{16}{20}\right) = 2{,}8 \times 10^{2}\ \text{s}$." data-ko="Non. Calcule $-1250 \times \ln(0{,}80)$. Si tu trouves un résultat négatif, tu as oublié le signe moins."></span></div>
+<div class="chk" data-ans="4.65" data-tol="0.02"><label>$t_f$ (en $\text{min}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $t_f \approx 4{,}6\ \text{min}$, soit environ $4\ \text{min}\ 40\ \text{s}$." data-ko="Non. Divise le résultat en secondes par $60$."></span></div>
+</section>
+
+<!-- ======================================================================= -->
+<div class="exh" data-exh="Ex. 4"><h2>Exercice 4 – Extinction Permien-Trias</h2><p>Des éruptions rejettent poussières et dioxyde de soufre. $\mathcal{P}_S(\text{incidente}) = 3{,}5 \times 10^{2}\ \text{W}\cdot\text{m}^{-2}$ ; l'albédo passe de $\alpha_1 = 0{,}32$ à $\alpha_2 = 0{,}36$ ; $\alpha = \dfrac{-\mathcal{P}_S(\text{réfléchie})}{\mathcal{P}_S(\text{incidente})}$ ; $\sigma = 5{,}67 \times 10^{-8}\ \text{W}\cdot\text{m}^{-2}\cdot\text{K}^{-4}$.</p></div>
+
+<section class="q" id="e4q1" data-t="Q1">
+<h3><span class="n">Q1</span>Justifier l'augmentation de l'albédo</h3>
+<div class="pick"><p class="qq">Construis la justification :</p><div class="opts">
+<button data-g="1">Les poussières fines et les molécules de dioxyde de soufre, en haute atmosphère, diffusent et réfléchissent le rayonnement solaire.</button>
+<button data-g="1">La puissance solaire renvoyée vers l'espace augmente, alors que la puissance incidente ne change pas.</button>
+<button data-g="1">L'albédo, rapport de la puissance réfléchie à la puissance incidente, augmente donc.</button>
+<button data-g="0" data-fb="Non : c'est l'effet de serre (Q4), qui concerne le rayonnement infrarouge émis par la Terre, pas l'albédo.">Le dioxyde de soufre absorbe les infrarouges émis par la Terre.</button>
+</div><div class="chk"><button class="go" data-pickchk>Vérifier</button><span class="fb" data-ok="Justification complète : la cause, son effet sur la puissance réfléchie et le lien avec la définition de l'albédo." data-ko=""></span></div></div>
+</section>
+
+<section class="q" id="e4q2" data-t="Q2">
+<h3><span class="n">Q2</span>Schématiser le bilan de puissance</h3>
+<div class="fig"><svg viewBox="0 0 640 250" role="img" aria-label="Bilan de puissance du système Terre et atmosphère">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0e4d64"/></marker></defs>
+<ellipse cx="320" cy="175" rx="150" ry="55" fill="var(--blbg)" stroke="#0e4d64" stroke-width="2"/>
+<text x="320" y="180" text-anchor="middle" font-weight="700">{Terre et atmosphère}</text>
+<line x1="170" y1="20" x2="250" y2="125" stroke="#0e4d64" stroke-width="3" marker-end="url(#ar3)"/><text x="140" y="70" font-weight="700">(a)</text>
+<line x1="300" y1="122" x2="350" y2="22" stroke="#0e4d64" stroke-width="3" marker-end="url(#ar3)"/><text x="345" y="70" font-weight="700">(b)</text>
+<line x1="420" y1="125" x2="500" y2="22" stroke="#0e4d64" stroke-width="3" marker-end="url(#ar3)"/><text x="480" y="80" font-weight="700">(c)</text>
+<text x="90" y="16">Soleil</text><text x="500" y="16">vers l'espace</text>
+</svg></div>
+<div class="grp scroll"><table class="t"><thead><tr><th>Flèche</th><th>Puissance</th><th>Signe pour le système</th></tr></thead><tbody>
+<tr><th>(a)</th><td><select data-a="incidente" data-o="incidente|réfléchie|émise"></select></td><td><select data-a="&gt; 0" data-o="&gt; 0|&lt; 0"></select></td></tr>
+<tr><th>(b)</th><td><select data-a="réfléchie" data-o="incidente|réfléchie|émise"></select></td><td><select data-a="&lt; 0" data-o="&gt; 0|&lt; 0"></select></td></tr>
+<tr><th>(c)</th><td><select data-a="émise" data-o="incidente|réfléchie|émise"></select></td><td><select data-a="&lt; 0" data-o="&gt; 0|&lt; 0"></select></td></tr>
+</tbody></table>
+<div class="chk"><button class="go" data-selchk>Vérifier</button><span class="fb" data-ok="Juste. À l'équilibre : $\mathcal{P}(\text{incidente}) + \mathcal{P}(\text{réfléchie}) + \mathcal{P}(\text{émise}) = 0$." data-ko="Des erreurs (en rouge). (b) est le rayonnement solaire renvoyé directement ; (c) est le rayonnement infrarouge émis par la Terre elle-même."></span></div></div>
+<div class="call at"><b>Puissances algébriques</b>Avec la convention de signe, la somme des puissances échangées est nulle à l'équilibre : on additionne, et les puissances cédées sont négatives. C'est pour cela que l'albédo s'écrit avec un signe moins.</div>
+</section>
+
+<section class="q" id="e4q3" data-t="Q3">
+<h3><span class="n">Q3</span>Températures de surface et chute de température</h3>
+<div class="enonce">$T = \left(\dfrac{\mathcal{P}_S(\text{incidente}) + \mathcal{P}_S(\text{réfléchie})}{\sigma}\right)^{\frac{1}{4}}$</div>
+<div class="hints"><p>Bloqué ? Ouvre les coups de pouce un par un, en essayant d'avancer seul entre chaque.</p><details class="hint"><summary>Coup de pouce 1</summary><div>La formule de $T$ contient $\mathcal{P}_S(\text{réfléchie})$, qui n'est pas donnée. Mais on connaît l'albédo : utilise sa définition pour exprimer $\mathcal{P}_S(\text{réfléchie})$ en fonction de $\alpha$ et de $\mathcal{P}_S(\text{incidente})$.</div></details><details class="hint"><summary>Coup de pouce 2</summary><div>$\alpha = \dfrac{-\mathcal{P}_S(\text{réfléchie})}{\mathcal{P}_S(\text{incidente})}$ donne $\mathcal{P}_S(\text{réfléchie}) = -\alpha \cdot \mathcal{P}_S(\text{incidente})$. Remplace dans la formule et factorise par $\mathcal{P}_S(\text{incidente})$.</div></details><details class="hint"><summary>Coup de pouce 3</summary><div>Calcule $T_1$ et $T_2$ séparément, garde les valeurs en mémoire, puis fais la différence $T_2 - T_1$ : un résultat négatif traduit un refroidissement.</div></details></div>
+<div class="step"><h4>Étape 1 – Exprimer $T$ en fonction de $\alpha$</h4>
+<div class="rv">
+<div class="it on">$$\mathcal{P}_S(\text{réfléchie}) = -\alpha \cdot \mathcal{P}_S(\text{incidente})$$<small>D'après la définition de l'albédo.</small></div>
+<div class="it">$$T = \left(\frac{(1 - \alpha) \cdot \mathcal{P}_S(\text{incidente})}{\sigma}\right)^{\frac{1}{4}}$$<small>On factorise par $\mathcal{P}_S(\text{incidente})$.</small></div>
+<button class="go" data-next>Ligne suivante</button>
+</div>
+<div class="call at"><b>À la calculatrice</b>La puissance $\frac{1}{4}$ s'écrit <code>^(1/4)</code> avec des parenthèses ; sans elles, la calculatrice calcule $x^{1}/4$.</div>
+</div>
+<div class="step"><h4>Étape 2 – Calculer</h4>
+<div class="chk" data-ans="254.5" data-tol="0.004"><label>$T_1$ pour $\alpha_1 = 0{,}32$ (en $\text{K}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $T_1 = \left(\dfrac{0{,}68 \times 3{,}5 \times 10^{2}}{5{,}67 \times 10^{-8}}\right)^{\frac{1}{4}} \approx 254{,}5\ \text{K}$." data-ko="Non. Calcule $\left(\dfrac{0{,}68 \times 350}{5{,}67 \times 10^{-8}}\right)^{1/4}$ : $1 - 0{,}32 = 0{,}68$."></span></div>
+<div class="chk" data-ans="250.7" data-tol="0.004"><label>$T_2$ pour $\alpha_2 = 0{,}36$ (en $\text{K}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $T_2 \approx 250{,}7\ \text{K}$." data-ko="Non. Même calcul avec $1 - 0{,}36 = 0{,}64$."></span></div>
+<div class="chk" data-ans="-3.8" data-tol="0.04"><label>$T_2 - T_1$ (en $\text{K}$) :</label><input class="v"><button>Vérifier</button><span class="fb" data-ok="Oui : $T_2 - T_1 \approx -3{,}8\ \text{K}$, soit une chute de $3{,}8\ °\text{C}$ : on retrouve la valeur de l'énoncé." data-ko="Non. Garde au moins une décimale sur $T_1$ et $T_2$ : en arrondissant à l'unité, on trouve $-4\ \text{K}$ et la vérification est moins précise."></span></div>
+<div class="call ob"><b>Arrondis intermédiaires</b>Pour une différence de deux nombres proches, on garde les valeurs non arrondies (mémoire de la calculatrice). Sinon, l'écart calculé n'a plus de sens.</div>
+</div>
+</section>
+
+<section class="q" id="e4q4" data-t="Q4">
+<h3><span class="n">Q4</span>Expliquer l'élévation de température due au $\text{CO}_2$</h3>
+<div class="pick"><p class="qq">Choisis les phrases de l'explication :</p><div class="opts">
+<button data-g="1">Le dioxyde de carbone est un gaz à effet de serre : sa quantité dans l'atmosphère augmente.</button>
+<button data-g="1">Les gaz à effet de serre absorbent le rayonnement infrarouge émis par la Terre et en renvoient une partie vers le sol.</button>
+<button data-g="1">La surface reçoit donc plus d'énergie : sa température augmente jusqu'à un nouvel équilibre.</button>
+<button data-g="0" data-fb="Non : le $\text{CO}_2$ est transparent au rayonnement visible du Soleil ; il agit sur les infrarouges émis par la Terre.">Le dioxyde de carbone absorbe la lumière visible du Soleil.</button>
+<button data-g="0" data-fb="Non : cela confond l'effet de serre et le trou de la couche d'ozone.">Le dioxyde de carbone détruit la couche d'ozone.</button>
+</div><div class="chk"><button class="go" data-pickchk>Vérifier</button><span class="fb" data-ok="Explication complète : gaz à effet de serre, infrarouges émis par la Terre, conséquence sur la température." data-ko=""></span></div></div>
+</section>
+
+<section class="end" id="fin">
+<h2>Ta check-list pour l'interrogation</h2>
+<ul>
+<li>Je définis le <b>système</b> avant chaque loi (premier principe, deuxième loi de Newton).</li>
+<li>Premier principe : $\Delta U = W + Q$ en <b>additionnant</b> tous les transferts ; énergie reçue positive, cédée négative.</li>
+<li>Système incompressible : $W = 0$ et $\Delta U = m \cdot c \cdot \Delta T = C \cdot \Delta T$.</li>
+<li>Gaz parfait : $P \cdot V = n \cdot R \cdot T$ avec $P$ en $\text{Pa}$, $V$ en $\text{m}^3$ ($1\ \text{L} = 10^{-3}\ \text{m}^3$), $T$ en $\text{K}$ ; $m = n \cdot M$ et $\rho = \dfrac{m}{V}$.</li>
+<li>Deuxième loi de Newton : loi vectorielle, puis projection avec les signes selon l'orientation de l'axe ; décollage si $a &gt; 0$.</li>
+<li>Poussée d'Archimède : elle dépend du fluide <b>extérieur</b> ; le poids du système inclut l'air intérieur.</li>
+<li>Flux thermique : $\Phi = \dfrac{Q}{\Delta t}$ en $\text{W}$ ; $\Phi = \dfrac{T_1 - T_2}{R_{\text{th}}}$ ; loi de Newton $\Phi = h \cdot S \cdot (T_e - T)$.</li>
+<li>Équation différentielle : $C \cdot \Delta T = \Phi \cdot \Delta t$, puis la phrase « quand $\Delta t$ tend vers $0$ » ; solution $y = K \cdot e^{a \cdot t} - \dfrac{b}{a}$, $K$ par la condition initiale.</li>
+<li>Isoler une variable dans une exponentielle : isoler l'exponentielle, appliquer $\ln$, isoler, puis calculer.</li>
+<li>Je vérifie la cohérence : signe attendu, limite quand $t \to +\infty$, ordre de grandeur, unité.</li>
+</ul>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+const setFb=(fb,ok,msg)=>{fb.className='fb '+(ok?'ok':'ko');fb.innerHTML=msg;tex(fb)};
+let store={};try{store=JSON.parse(localStorage.getItem('ie6-thermo')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ie6-thermo',JSON.stringify(store))}catch(e){}};
+
+/* listes déroulantes générées */
+const lbl={'Q1':'Q₁','Q2':'Q₂','Wcomp':'W comp','F_p':'Fₚ','−F_p':'−Fₚ','> 0':'> 0 (reçue)','< 0':'< 0 (cédée)'};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+$$('select[data-o]').forEach(s=>{s.innerHTML='<option value="">— choisir —</option>'+s.dataset.o.split('|').map(o=>`<option value="${esc(o)}">${esc(lbl[o]||o)}</option>`).join('')});
+
+/* calcul guidé */
+function alg(el,start,steps,endMsg){
+  el.innerHTML='<div class="lines"></div><div class="qcm"><p class="qq"></p><div class="opts"></div><span class="fb"></span></div>';
+  const L=$('.lines',el),Q=$('.qq',el),O=$('.opts',el),F=$('.fb',el);let k=0;
+  const add=(t,c)=>{const d=document.createElement('div');d.className='ln';d.innerHTML=`$$${t}$$`+(c?`<small>${c}</small>`:'');L.appendChild(d);tex(d)};
+  add(start,'Départ');
+  const show=()=>{
+    if(k>=steps.length){Q.textContent='';O.innerHTML='';setFb(F,true,endMsg);markDone(el);return}
+    const s=steps[k];Q.textContent='Quelle opération fais-tu maintenant ?';F.className='fb';F.innerHTML='';
+    O.innerHTML=s.o.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('');tex(O);
+    $$('button',O).forEach(b=>b.onclick=()=>{const o=s.o[+b.dataset.i];
+      if(o[1]){add(s.r,o[0]);k++;show()}else{b.classList.add('bad');setFb(F,false,o[2])}});
+  };show();
+}
+const ri='\\rho_{\\text{int}}',re='\\rho_{\\text{ext}}';
+alg($('#alg9'),'F_p > P',[
+ {r:`${re} \\cdot V \\cdot g > (${ri} \\cdot V + m_b) \\cdot g`,o:[['Remplacer $F_p$ et $P$ par leurs expressions (donnée et Q8)',1],['Diviser par $V$',0,'Pas encore : on remplace d\'abord chaque force par son expression.']]},
+ {r:`${re} \\cdot V > ${ri} \\cdot V + m_b`,o:[['Diviser les deux membres par $g$',1],['Soustraire $g$ aux deux membres',0,'Non : $g$ multiplie tous les termes, on divise par $g$ (positif : le sens de l\'inégalité est conservé).']]},
+ {r:`${re} \\cdot V - m_b > ${ri} \\cdot V`,o:[['Soustraire $m_b$ aux deux membres',1],['Diviser par $m_b$',0,'Non : $m_b$ est ajouté, pas multiplié. On le fait passer de l\'autre côté en le soustrayant.']]},
+ {r:`${re} - \\dfrac{m_b}{V} > ${ri}`,o:[['Diviser les deux membres par $V$',1],['Multiplier par $V$',0,'Non : $V$ multiplie déjà $\\rho$, on divise pour l\'éliminer.']]}
+],'C\'est démontré. Ici $\\rho_{\\text{int}}$ et $\\rho_{\\text{ext}}$ désignent $\\rho_{\\text{air intérieur}}$ et $\\rho_{\\text{air extérieur}}$.');
+alg($('#alg7'),'C \\cdot \\Delta T = \\Phi \\cdot \\Delta t',[
+ {r:'C \\cdot \\Delta T = h \\cdot S \\cdot (T_e - T) \\cdot \\Delta t',o:[['Remplacer $\\Phi$ par la loi de Newton',1],['Diviser par $C$',0,'Pas encore : on remplace d\'abord $\\Phi$ par son expression.']]},
+ {r:'\\dfrac{\\Delta T}{\\Delta t} = \\dfrac{h \\cdot S}{C} \\cdot (T_e - T)',o:[['Diviser les deux membres par $C \\cdot \\Delta t$',1],['Multiplier par $\\Delta t$',0,'Non : on veut faire apparaître le taux $\\dfrac{\\Delta T}{\\Delta t}$, on divise par $\\Delta t$.']]},
+ {r:'\\dfrac{\\Delta T}{\\Delta t} = -\\dfrac{h \\cdot S}{C} \\cdot T + \\dfrac{h \\cdot S}{C} \\cdot T_e',o:[['Développer le membre de droite',1],['Simplifier par $T$',0,'Non : $T$ n\'est pas en facteur de tous les termes.']]},
+ {r:'\\dfrac{\\mathrm{d}T}{\\mathrm{d}t} = -\\dfrac{h \\cdot S}{C} \\cdot T + \\dfrac{h \\cdot S}{C} \\cdot T_e',o:[['Faire tendre $\\Delta t$ vers $0$',1],['Remplacer $\\Delta T$ par $T$',0,'Non : $\\Delta T$ est une variation, pas une température.']]}
+],'Équation différentielle établie.');
+alg($('#alg9b'),'T_f = (T_1 - T_e) \\cdot e^{-\\frac{h \\cdot S}{C} \\cdot t_f} + T_e',[
+ {r:'T_f - T_e = (T_1 - T_e) \\cdot e^{-\\frac{h \\cdot S}{C} \\cdot t_f}',o:[['Soustraire $T_e$ aux deux membres',1],['Appliquer $\\ln$ aux deux membres',0,'Pas encore : l\'exponentielle doit être seule. Sinon, $\\ln$ d\'une somme ne se simplifie pas.']]},
+ {r:'\\dfrac{T_f - T_e}{T_1 - T_e} = e^{-\\frac{h \\cdot S}{C} \\cdot t_f}',o:[['Diviser par $(T_1 - T_e)$',1],['Soustraire $(T_1 - T_e)$',0,'Non : $(T_1 - T_e)$ multiplie l\'exponentielle, on divise.']]},
+ {r:'\\ln\\left(\\dfrac{T_f - T_e}{T_1 - T_e}\\right) = -\\dfrac{h \\cdot S}{C} \\cdot t_f',o:[['Appliquer $\\ln$ aux deux membres',1],['Appliquer $e$ aux deux membres',0,'Non : la fonction réciproque de l\'exponentielle est le logarithme népérien $\\ln$.']]},
+ {r:'t_f = -\\dfrac{C}{h \\cdot S} \\cdot \\ln\\left(\\dfrac{T_f - T_e}{T_1 - T_e}\\right)',o:[['Multiplier les deux membres par $-\\dfrac{C}{h \\cdot S}$',1],['Diviser par $\\ln$',0,'Non : $\\ln$ est une fonction, pas un nombre ; on ne divise pas par $\\ln$.']]}
+],'Expression obtenue. $\\dfrac{T_f - T_e}{T_1 - T_e} = \\dfrac{16}{20} = 0{,}80 &lt; 1$ : son logarithme est négatif, donc $t_f &gt; 0$.');
+
+/* progression */
+const secs=$$('section.q');
+function refresh(){
+  let h='';secs.forEach(s=>{const ex=s.previousElementSibling&&s.previousElementSibling.dataset.exh;if(ex)h+=`<span class="ex">${ex}</span>`;
+    const w=$$('[data-w]',s),ok=w.length&&w.every(e=>store[e.dataset.w]);h+=`<a href="#${s.id}" class="${ok?'ok':''}">${s.dataset.t}${ok?' ✓':''}</a>`});
+  $('#nav').innerHTML=h+'<a href="#fin">Check-list</a>';
+}
+function markDone(el){const w=el.closest('[data-w]')||el;if(w.dataset.w){store[w.dataset.w]=1;save();const st=el.closest('.step');if(st)st.classList.add('done');refresh()}}
+let wid=0;$$('section.q').forEach(s=>{let k=0;$$('.chk[data-ans],.qcm,.grp,.pick,.alg,.rv',s).forEach(e=>{if(e.closest('.alg')&&!e.classList.contains('alg'))return;e.dataset.w=s.id+'-'+(k++)})});
+
+/* saisies numériques */
+const num=t=>{t=String(t).trim().replace(/\s/g,'').replace(/,/g,'.').replace(/−/g,'-').replace(/[a-zA-Zµ·/⁻¹°]+$/,'');
+  t=t.replace(/[×x*]10\^?/i,'e').replace(/^10\^/,'1e');return t===''?NaN:Number(t)};
+$$('.chk[data-ans]').forEach(c=>{const i=$('input',c),b=$('button',c),fb=$('.fb',c);
+  const go=()=>{const v=num(i.value),a=+c.dataset.ans,ok=Math.abs(v-a)<=Math.abs(a)*(+c.dataset.tol);
+    setFb(fb,ok,ok?fb.dataset.ok:(isNaN(v)?'Écris un nombre (virgule ou point acceptés, ex. 1,9e7 ou 4,2e-1).':fb.dataset.ko));if(ok)markDone(c)};
+  b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}});
+
+/* QCM */
+$$('.qcm[data-good]').forEach(q=>{const bs=$$('.opts button',q),fb=q.querySelector(':scope>.fb');
+  bs.forEach((b,i)=>b.onclick=()=>{const ok=i===+q.dataset.good;b.classList.add(ok?'good':'bad');setFb(fb,ok,b.dataset.fb);if(ok)markDone(q)})});
+
+/* tableaux à listes déroulantes */
+$$('[data-selchk]').forEach(b=>b.onclick=()=>{const g=b.closest('.grp'),ss=$$('select',g);let ok=true;
+  ss.forEach(s=>{const r=s.value===s.dataset.a;s.className=r?'good':'bad';ok=ok&&r});
+  const fb=$('.fb',b.parentNode);setFb(fb,ok,ok?fb.dataset.ok:fb.dataset.ko);if(ok)markDone(g)});
+
+/* sélection de phrases */
+$$('.pick').forEach(p=>{const bs=$$('.opts button',p);bs.forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.classList.remove('good','bad')});
+  $('[data-pickchk]',p).onclick=()=>{const fb=$('[data-pickchk]',p).parentNode.querySelector('.fb');let errs=[],miss=0;
+    bs.forEach(b=>{const on=b.classList.contains('on'),g=b.dataset.g==='1';if(on&&!g)errs.push(b.dataset.fb);if(!on&&g)miss++;b.classList.remove('good','bad');if(on)b.classList.add(g?'good':'bad')});
+    const ok=!errs.length&&!miss;setFb(fb,ok,ok?fb.dataset.ok:(errs.length?errs.map(e=>'• '+e).join('<br>'):'')+(miss?(errs.length?'<br>':'')+`• Il manque ${miss} phrase(s) utile(s).`:''));if(ok)markDone(p)}});
+
+/* révélation ligne à ligne */
+$$('.rv').forEach(r=>{const b=$('[data-next]',r);b.onclick=()=>{const n=$('.it:not(.on)',r);if(n)n.classList.add('on');if(!$('.it:not(.on)',r)){b.textContent='Démonstration complète';b.disabled=true;markDone(r)}}});
+
+refresh();tex(document.body);
+$$('.step').forEach(st=>{const w=$$('[data-w]',st);if(w.length&&w.every(e=>store[e.dataset.w]))st.classList.add('done')});
+}
+</script>
+</body>
+</html>
